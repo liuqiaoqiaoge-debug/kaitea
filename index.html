@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>中国茶网 · 从地理风土到柴米油盐酱醋茶</title>
-  <meta name="description" content="中国茶网：连接日常选茶与权威茶学知识图谱。沿地理、种植、茶树、树叶、茶叶、文化、茶人到柴米油盐酱醋茶八阶主线，30秒找到今天顺口的那杯茶。" />
+  <meta name="description" content="中国茶网：连接日常选茶与权威茶学知识图谱。收录 24 款中国代表名茶、44 项人类非遗完整名录、节气饮茶与八阶权威茶学分页，30秒找到今天顺口的那杯茶。" />
   <link rel="canonical" href="https://kaitea.pvf.cc/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <meta name="theme-color" content="#12281D" />
@@ -12,12 +12,19 @@
   <meta property="og:site_name" content="中国茶网" />
   <meta property="og:url" content="https://kaitea.pvf.cc/" />
   <meta property="og:title" content="中国茶网 · 一片叶子，见中国烟火" />
-  <meta property="og:description" content="从山川风土到柴米油盐，30秒找到今天顺口的那杯茶，点击进入八阶权威茶学知识分页。" />
+  <meta property="og:description" content="从山川风土到柴米油盐，30秒找到今天顺口的那杯茶，收录 24 款名茶图鉴与 44 项人类非遗权威知识。" />
   <meta property="og:image" content="https://kaitea.pvf.cc/assets/hero-tea-mountain.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="中国茶网 · 一片叶子，见中国烟火" />
   <meta name="twitter:description" content="从地理到种植，从茶树到茶叶，从文化到茶人，柴米油盐酱醋茶。" />
   <meta name="twitter:image" content="https://kaitea.pvf.cc/assets/hero-tea-mountain.jpg" />
+  <link rel="preload" as="image" type="image/webp" href="./assets/hero-tea-mountain-m.webp" media="(max-width: 720px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="./assets/hero-tea-mountain.webp" media="(min-width: 721px)" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" /></noscript>
+  <link rel="stylesheet" href="./css/styles.css?v=2" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,16 +54,20 @@
               "@type": "Answer",
               "text": "依据国家标准 GB/T 30766-2014《茶叶分类》，按加工工艺与发酵程度分为绿茶（不发酵）、白茶（轻微发酵）、黄茶（轻发酵）、青茶/乌龙茶（半发酵）、红茶（全发酵）和黑茶（后发酵）六大基本茶类及再加工茶。"
             }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么自来水泡绿茶容易发黄发涩？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "中国农科院茶叶研究所实验证实，钙镁离子含量高的硬水易与茶多酚络合沉淀，导致茶汤发暗起茶膜并抑制绿茶香气释放。选用低矿化度、低硬度（TDS 低于 50 至 100 mg/L）的山泉软水效果最好。"
+            }
           }
         ]
       }
     ]
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
   <header class="site-header" id="site-header">
@@ -64,6 +75,7 @@
       <a href="#home" class="brand-wordmark" data-route="home">中国茶网</a>
       <nav class="site-nav" id="site-nav" aria-label="主导航">
         <a href="#picker" data-scroll="picker">今天喝什么</a>
+        <a href="#catalog" data-scroll="catalog">名茶图鉴</a>
         <a href="#journey" data-scroll="journey">八阶茶旅</a>
         <a href="#six-teas" data-scroll="six-teas">一叶六茶</a>
         <a href="#customs" data-scroll="customs">柴米茶俗</a>
@@ -78,11 +90,15 @@
 
   <main id="home-view">
     <section class="hero" aria-label="开篇导览">
-      <img class="hero-bg" src="./assets/hero-tea-mountain.jpg" alt="晨雾笼罩的中国高山生态梯田茶园" />
+      <picture class="hero-picture">
+        <source type="image/webp" media="(max-width: 720px)" srcset="./assets/hero-tea-mountain-m.webp" />
+        <source type="image/webp" srcset="./assets/hero-tea-mountain.webp" />
+        <img class="hero-bg" src="./assets/hero-tea-mountain.webp" alt="晨雾笼罩的中国高山生态梯田茶园" width="1376" height="768" decoding="async" fetchpriority="high" />
+      </picture>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="container hero-content">
         <h1 class="hero-title">一片叶子，见中国烟火</h1>
-        <p class="hero-subtitle">从山川风土到柴米油盐，30 秒找到今天顺口的那杯茶，点开即是权威茶学图谱。</p>
+        <p class="hero-subtitle">从山川风土到柴米油盐，30 秒找到今天顺口的那杯茶，点开即是 24 款名茶与八阶权威图谱。</p>
         <a href="#picker" class="btn-primary" data-scroll="picker">30 秒找今天这杯茶</a>
       </div>
     </section>
@@ -112,20 +128,67 @@
             </fieldset>
           </div>
 
-          <article class="picker-result" id="picker-result" aria-live="polite"></article>
+          <article class="picker-result surface-sheet" id="picker-result" aria-live="polite"></article>
+        </div>
+
+        <div class="solar-strip" aria-labelledby="solar-heading">
+          <div class="solar-strip-head">
+            <h3 id="solar-heading">顺时而饮：二十四节气饮茶指南</h3>
+            <p id="solar-today-hint" class="tabular"></p>
+          </div>
+          <div class="solar-tabs" id="solar-tabs" role="tablist" aria-label="节气切换"></div>
+          <div class="solar-detail" id="solar-detail" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
-    <section class="section section-subtle" id="journey" aria-labelledby="journey-heading">
+    <section class="section section-subtle" id="catalog" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="catalog-header">
+          <div class="section-intro catalog-intro">
+            <h2 id="catalog-heading">中国代表名茶图鉴（24 款权威速查）</h2>
+            <p>按茶类、茶区或关键词即时筛选，点击任意名茶即可查看国标编号、地标产区、当家树种、风味特征与三种冲泡参数。</p>
+          </div>
+          <div class="catalog-search-wrap">
+            <label for="catalog-search" class="sr-only">搜索名茶名称、产区或风味</label>
+            <input id="catalog-search" class="catalog-search" type="search" placeholder="搜索龙井、鸭屎香、蒸青、金花、冷泡..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="catalog-filters">
+          <div class="filter-bar" id="catalog-cat-tabs" role="tablist" aria-label="按茶类筛选"></div>
+          <div class="filter-subrow">
+            <label class="select-inline">
+              <span>按四大茶区</span>
+              <select id="catalog-region-select" aria-label="按四大茶区筛选">
+                <option value="all">全部四大茶区</option>
+                <option value="江南茶区">江南茶区</option>
+                <option value="华南茶区">华南茶区</option>
+                <option value="西南茶区">西南茶区</option>
+                <option value="江北茶区">江北茶区</option>
+              </select>
+            </label>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="catalog-cold-only" />
+              <span>仅看极适合冷泡</span>
+            </label>
+            <p class="catalog-count tabular" id="catalog-count"></p>
+          </div>
+        </div>
+
+        <ul class="catalog-grid" id="catalog-grid"></ul>
+      </div>
+    </section>
+
+    <section class="section section-light" id="journey" aria-labelledby="journey-heading">
       <div class="container">
         <div class="journey-header">
           <div class="journey-header-copy">
             <h2 id="journey-heading">从地理到柴米油盐的八段旅程</h2>
-            <p>首页让你轻松喝懂日常一杯茶，点击下方任意一阶，即可进入包含国标参数、产区数据与非遗档案的独立权威知识分页。</p>
+            <p>首页让你轻松喝懂日常一杯茶，点击下方任意一阶，即可进入包含国标参数、产区数据、44 项人类非遗全名录与水质科学的独立权威分页。</p>
           </div>
           <figure class="editorial-frame">
-            <img src="./assets/tea-leaf-craft.jpg" alt="从鲜叶嫩芽到乌龙干茶再到琥珀茶汤的蜕变" loading="lazy" />
+            <img src="./assets/tea-leaf-craft.webp" alt="从鲜叶嫩芽到乌龙干茶再到琥珀茶汤的蜕变" width="1100" height="737" loading="lazy" decoding="async" />
           </figure>
         </div>
 
@@ -168,7 +231,7 @@
           <div class="customs-selector" id="customs-selector" role="tablist" aria-label="中国十大日常茶俗"></div>
           <div class="customs-detail-wrap">
             <figure class="editorial-frame customs-photo">
-              <img src="./assets/everyday-cha-su.jpg" alt="岭南街角木桌上的工夫茶冲泡与热气腾腾的日常茶聚" loading="lazy" />
+              <img src="./assets/everyday-cha-su.webp" alt="岭南街角木桌上的工夫茶冲泡与热气腾腾的日常茶聚" width="1100" height="737" loading="lazy" decoding="async" />
             </figure>
             <article class="customs-detail" id="customs-detail" aria-live="polite"></article>
           </div>
@@ -183,7 +246,7 @@
             <h2 id="myths-heading">喝茶不必听玄学：新手避坑四问</h2>
             <p>过去十年，天价山头与晦涩黑话把年轻人挡在了原叶茶门外。先看清这四个真相，再走进完整的八阶知识图谱。</p>
             <figure class="editorial-frame myths-photo">
-              <img src="./assets/tea-master-hands.jpg" alt="制茶师傅双手在铸铁锅中手工炒青杀青鲜叶" loading="lazy" />
+              <img src="./assets/tea-master-hands.webp" alt="制茶师傅双手在铸铁锅中手工炒青杀青鲜叶" width="1100" height="737" loading="lazy" decoding="async" />
             </figure>
             <a href="#chapter/geography" class="btn-primary" data-route="chapter">进入八阶权威茶学百科</a>
           </div>
@@ -203,6 +266,16 @@
     <div class="container chapter-body" id="chapter-body"></div>
   </main>
 
+  <div class="tea-drawer-backdrop" id="tea-drawer-backdrop" hidden>
+    <aside class="tea-drawer" id="tea-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-tea-title">
+      <div class="tea-drawer-top">
+        <span class="drawer-hint">名茶权威档案</span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="关闭名茶详情">关闭</button>
+      </div>
+      <div class="tea-drawer-body" id="tea-drawer-body"></div>
+    </aside>
+  </div>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -212,10 +285,10 @@
       <nav class="footer-links" id="footer-links" aria-label="八阶目录索引"></nav>
     </div>
     <div class="container footer-bottom">
-      <p>权威数据参考：中国茶叶流通协会（CTMA）2024 至 2025 年度产销报告、国家标准 GB/T 30766 与 GB/T 23776、中国农科院茶叶研究所及 UNESCO 2022 人类非遗名录。</p>
+      <p>权威数据参考：中国茶叶流通协会（CTMA）2024 至 2025 年度产销报告、国家标准 GB/T 30766 与 GB/T 23776、中国农科院茶叶研究所水质与种质研究、中国非物质文化遗产网（ihchina.cn）UNESCO 44 项官方名录。</p>
     </div>
   </footer>
 
-  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/app.js?v=2"></script>
 </body>
 </html>
