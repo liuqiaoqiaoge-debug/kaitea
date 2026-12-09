@@ -1,4 +1,4 @@
-name: Deploy KaiTea to GitHub Pages
+name: Deploy ChinaTea to GitHub Pages
 
 on:
   push:

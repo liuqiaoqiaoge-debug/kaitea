@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kaitea.pvf.cc/sitemap.xml
+Sitemap: https://chinatea.pvf.cc/sitemap.xml
