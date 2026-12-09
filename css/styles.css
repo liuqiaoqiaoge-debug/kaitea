@@ -16,8 +16,8 @@
   --shadow-sheet: 0 14px 36px rgba(18, 40, 29, 0.06);
   --shadow-drawer: -16px 0 44px rgba(13, 30, 22, 0.22);
 
-  --font-display: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
-  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-display: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
 
   /* Strictly 3 body font-size steps below the hero */
   --text-heading: clamp(1.625rem, 2.3vw, 2.125rem);
