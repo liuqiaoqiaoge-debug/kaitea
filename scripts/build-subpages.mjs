@@ -45,7 +45,7 @@ function renderShell({ title, description, canonicalPath, bodyAttrs, activeNav, 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="theme-color" content="#12281D" />
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="凯茶" />
+  <meta property="og:site_name" content="品茶" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:title" content="${escapeHtml(title)}" />
   <meta property="og:description" content="${escapeHtml(description)}" />
@@ -56,7 +56,7 @@ function renderShell({ title, description, canonicalPath, bodyAttrs, activeNav, 
 <body ${bodyAttrs}>
   <header class="site-header is-solid" id="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-wordmark">凯茶</a>
+      <a href="/" class="brand-wordmark">品茶</a>
       <nav class="site-nav" id="site-nav" aria-label="主导航">
         <a href="/#picker">今天喝什么</a>
         <a href="/#catalog" class="${activeNav === 'catalog' ? 'is-active' : ''}">名茶图鉴</a>
@@ -79,7 +79,7 @@ function renderShell({ title, description, canonicalPath, bodyAttrs, activeNav, 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a href="/" class="brand-wordmark brand-wordmark-footer">凯茶</a>
+        <a href="/" class="brand-wordmark brand-wordmark-footer">品茶</a>
         <p>从地理到种植，从树木到树叶，从树叶到茶叶，从叶子到文化，从茶树到茶人，柴米油盐酱醋茶。</p>
       </div>
       <nav class="footer-links" aria-label="八阶目录索引">${footerLinks}</nav>
@@ -299,7 +299,7 @@ function buildChapterPages() {
     const contentHtml = `
       <div class="chapter-subnav-bar">
         <div class="container chapter-subnav-inner">
-          <a href="/" class="back-home-link">← 返回凯茶首页</a>
+          <a href="/" class="back-home-link">← 返回品茶首页</a>
           <nav class="chapter-strip" aria-label="八阶权威知识分页切换">${stripHtml}</nav>
         </div>
       </div>
@@ -385,7 +385,7 @@ function buildChapterPages() {
         description: ch.teaser,
         inLanguage: 'zh-CN',
         url: `${BASE_URL}/${ch.slug}/`,
-        publisher: { '@type': 'Organization', name: '凯茶' }
+        publisher: { '@type': 'Organization', name: '品茶' }
       }
     ];
     if (deep && deep.faqs) {
@@ -400,7 +400,7 @@ function buildChapterPages() {
     }
 
     const html = renderShell({
-      title: `${ch.shortName} · ${ch.title} · 凯茶`,
+      title: `${ch.shortName} · ${ch.title} · 品茶`,
       description: `${ch.teaser} ${ch.trafficBridge}`,
       canonicalPath: `/${ch.slug}/`,
       bodyAttrs: `data-chapter-slug="${ch.slug}"`,
@@ -593,7 +593,7 @@ function buildTeaPages() {
     `;
 
     const html = renderShell({
-      title: `${tea.name} · 擅长品牌、产地工艺与冲泡指南 · 凯茶`,
+      title: `${tea.name} · 擅长品牌、产地工艺与冲泡指南 · 品茶`,
       description: `${tea.name}（${tea.origin}，${tea.standard}）：${tea.flavor} 含公认擅长品牌王牌型号推荐、存茶与科学冲泡。`,
       canonicalPath: `/teas/${tea.id}/`,
       bodyAttrs: `data-tea-id="${tea.id}"`,
@@ -606,7 +606,7 @@ function buildTeaPages() {
         description: tea.flavor,
         inLanguage: 'zh-CN',
         url: `${BASE_URL}/teas/${tea.id}/`,
-        publisher: { '@type': 'Organization', name: '凯茶' }
+        publisher: { '@type': 'Organization', name: '品茶' }
       }
     });
 
