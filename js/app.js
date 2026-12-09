@@ -209,8 +209,8 @@ function renderPickerResult() {
       <p><strong>避坑提示：</strong>${tea.avoidPitfall}</p>
     </div>
     <div class="result-links-row">
-      <button type="button" class="inline-link" data-open-tea="${tea.famousTeaId}">查看这款名茶的国标档案 →</button>
-      <a href="#chapter/${chapter.slug}" class="inline-link" data-route="chapter">深入「${chapter.shortName}」权威分页 →</a>
+      <a href="/teas/${tea.famousTeaId}/" class="inline-link">打开这款名茶独立子页 →</a>
+      <a href="/${chapter.slug}/" class="inline-link">深入「${chapter.shortName}」维度子页 →</a>
     </div>
   `;
 
@@ -288,17 +288,17 @@ function renderCatalog() {
     .map(
       (tea) => `
     <li>
-      <button type="button" class="tea-card" data-open-tea="${tea.id}">
-        <div>
+      <div class="tea-card">
+        <button type="button" class="tea-card-main" data-open-tea="${tea.id}">
           <h3 class="tea-card-name">${tea.name}</h3>
           <p class="tea-card-meta">${tea.category} · ${tea.region} · ${tea.standard}</p>
           <p class="tea-card-flavor">${tea.flavor}</p>
-        </div>
+        </button>
         <div class="tea-card-foot tabular">
           <span>${tea.brew.gongfu.temp} · ${tea.coldBrew ? '支持冷泡' : '推荐热泡'}</span>
-          <span class="tea-card-more">详情档案 →</span>
+          <a href="/teas/${tea.id}/" class="tea-card-more">进入子页 →</a>
         </div>
-      </button>
+      </div>
     </li>
   `
     )
@@ -381,6 +381,8 @@ function renderTeaDrawer() {
         <div class="drawer-score-track"><div class="drawer-score-fill" style="width:${tea.scores.gentle}%"></div></div>
       </div>
     </div>
+
+    <a href="/teas/${tea.id}/" class="btn-primary" style="margin-top:0.5rem;">打开「${tea.name}」独立子页面 →</a>
   `;
 
   els.drawerBody.querySelectorAll('[data-brew-mode]').forEach((btn) => {
@@ -398,7 +400,7 @@ function renderChapterLedger() {
   els.chapterLedger.innerHTML = EIGHT_CHAPTERS.map(
     (ch) => `
     <li class="chapter-item">
-      <a href="#chapter/${ch.slug}" class="chapter-link" data-route="chapter">
+      <a href="/${ch.slug}/" class="chapter-link">
         <span class="chapter-step-num tabular">第${ch.step}阶</span>
         <div>
           <h3 class="chapter-item-name">${ch.shortName} · ${ch.title}</h3>
@@ -480,7 +482,7 @@ function renderSixTeaStage() {
       <p class="ctma-strip tabular">
         <strong>2025 CTMA 盘面：</strong>全国干毛茶产量占比 <strong>${tea.prodShare}</strong>，传统茶国内内销量 <strong>${tea.salesVolume}</strong>（占比 ${tea.salesShare}）。代表名茶：${tea.representatives}。
       </p>
-      <a href="#chapter/tea" class="inline-link inline-link-dark" data-route="chapter">查看 GB/T 30766 茶叶分类与审评权威分页 →</a>
+      <a href="/tea/" class="inline-link inline-link-dark">进入「茶叶与国标审评」子页 →</a>
     </div>
   `;
 }
@@ -502,7 +504,7 @@ function renderCustoms() {
     <p class="customs-vessel">核心器物与风味：${current.vessel}</p>
     <p class="customs-body">${current.wisdom}</p>
     <p class="customs-tip"><strong>在家低门槛复刻：</strong>${current.homeTip}</p>
-    <a href="#chapter/everyday" class="inline-link" style="margin-top:1.25rem;" data-route="chapter">打开「柴米油盐酱醋茶」完整口粮分页 →</a>
+    <a href="/everyday/" class="inline-link" style="margin-top:1.25rem;">进入「柴米油盐酱醋茶」完整子页 →</a>
   `;
 }
 
@@ -954,11 +956,11 @@ function syncRoute() {
 
   if (hash.startsWith('#chapter/')) {
     const slug = hash.replace('#chapter/', '').trim();
-    els.homeView.hidden = true;
-    els.chapterView.hidden = false;
-    renderChapterPage(slug);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  } else {
+    if (EIGHT_CHAPTERS.some((c) => c.slug === slug)) {
+      window.location.replace(`/${slug}/`);
+      return;
+    }
+  }
     els.chapterView.hidden = true;
     els.homeView.hidden = false;
     const sectionId = hash.replace('#', '');
@@ -970,7 +972,6 @@ function syncRoute() {
     } else {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
-  }
 
   els.nav.querySelectorAll('a').forEach((a) => {
     const href = a.getAttribute('href');
@@ -1005,7 +1006,7 @@ function init() {
   renderMyths();
 
   els.footerLinks.innerHTML = EIGHT_CHAPTERS.map(
-    (c) => `<a href="#chapter/${c.slug}">${c.step}. ${c.shortName}</a>`
+    (c) => `<a href="/${c.slug}/">${c.step}. ${c.shortName}</a>`
   ).join('');
 
   els.solarTabs.addEventListener('click', (e) => {
