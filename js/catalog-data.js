@@ -400,6 +400,26 @@ export const FAMOUS_TEAS = [
     scores: { fresh: 56, aroma: 88, mellow: 92, gentle: 92 }
   },
   {
+    id: 'puer-shengcha',
+    name: '云南普洱生茶',
+    category: '黑茶',
+    region: '西南茶区',
+    origin: '云南西双版纳（易武、勐海）、临沧、普洱等普洱茶地标产区',
+    standard: 'GB/T 22111-2008',
+    cultivar: '云南大叶种（勐海、勐库、易武群体种）',
+    craft: '低温杀青保留活性、揉捻日光晒干成晒青毛茶，未经人工渥堆直接蒸压自然陈化。',
+    flavor: '新茶花蜜山野香清冽、回甘生津极快；经年干仓陈化渐转梅子香、樟香与醇厚木质甜。',
+    priceGuide: '大厂拼配口粮生饼 120 至 320 元/357g，先喝懂回甘与耐泡度，不必盲追天价单株。',
+    coldBrew: false,
+    brew: {
+      gongfu: { temp: '96℃', ratio: '6g / 140ml', time: '润茶 5 秒，前三泡 6 至 8 秒快出防苦涩' },
+      mug: { temp: '95℃', ratio: '2.5g / 350ml', time: '严控少投茶，静置 50 秒感受清冽回甘' },
+      cold: { temp: '常温软水', ratio: '4g / 500ml', time: '新生普可冷藏 5 小时解腻生津，老生普宜热泡' }
+    },
+    seconds: 8,
+    scores: { fresh: 78, aroma: 86, mellow: 92, gentle: 56 }
+  },
+  {
     id: 'puer-shucha',
     name: '云南普洱熟茶',
     category: '黑茶',
