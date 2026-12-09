@@ -17,6 +17,7 @@ import {
   UNESCO_44_ITEMS,
   SOLAR_TERMS_TEA
 } from './catalog-data.js';
+import { TEA_BRAND_RECS } from './chapter-deep-content.js';
 
 function detectCurrentSolarTermId() {
   const month = new Date().getMonth() + 1;
@@ -254,7 +255,7 @@ function renderSolarTerms() {
 }
 
 /* 2. 24 Famous Teas Catalog & Drawer */
-const CATALOG_CATS = ['全部', '绿茶', '白茶', '黄茶', '乌龙茶（青茶）', '红茶', '黑茶', '再加工花茶'];
+const CATALOG_CATS = ['全部', '绿茶', '白茶', '黄茶', '乌龙茶（青茶）', '红茶', '黑茶', '再加工花茶', '新会陈皮'];
 
 function renderCatalog() {
   els.catalogCatTabs.innerHTML = CATALOG_CATS.map(
@@ -271,7 +272,8 @@ function renderCatalog() {
     if (state.catalogRegion !== 'all' && t.region !== state.catalogRegion) return false;
     if (state.catalogColdOnly && !t.coldBrew) return false;
     if (q) {
-      const hay = `${t.name} ${t.category} ${t.region} ${t.origin} ${t.cultivar} ${t.craft} ${t.flavor} ${t.standard} ${t.coldBrew ? '冷泡' : ''}`.toLowerCase();
+      const brandStr = (TEA_BRAND_RECS[t.id] || []).map((b) => `${b.brand} ${b.flagship}`).join(' ');
+      const hay = `${t.name} ${t.category} ${t.region} ${t.origin} ${t.cultivar} ${t.craft} ${t.flavor} ${t.standard} ${brandStr} ${t.coldBrew ? '冷泡' : ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -285,14 +287,16 @@ function renderCatalog() {
   }
 
   els.catalogGrid.innerHTML = filtered
-    .map(
-      (tea) => `
+    .map((tea) => {
+      const brandNames = (TEA_BRAND_RECS[tea.id] || []).slice(0, 2).map((b) => b.brand).join(' · ');
+      return `
     <li>
       <div class="tea-card">
         <button type="button" class="tea-card-main" data-open-tea="${tea.id}">
           <h3 class="tea-card-name">${tea.name}</h3>
           <p class="tea-card-meta">${tea.category} · ${tea.region} · ${tea.standard}</p>
           <p class="tea-card-flavor">${tea.flavor}</p>
+          ${brandNames ? `<p class="tea-card-brands">口碑擅长：${brandNames}</p>` : ''}
         </button>
         <div class="tea-card-foot tabular">
           <span>${tea.brew.gongfu.temp} · ${tea.coldBrew ? '支持冷泡' : '推荐热泡'}</span>
@@ -300,8 +304,8 @@ function renderCatalog() {
         </div>
       </div>
     </li>
-  `
-    )
+  `;
+    })
     .join('');
 }
 
@@ -328,6 +332,16 @@ function renderTeaDrawer() {
   if (!tea) return;
   const modeMap = { gongfu: '工夫盖碗泡', mug: '马克杯懒人泡', cold: '矿泉水冷泡' };
   const activeBrew = tea.brew[state.drawerBrewMode];
+  const brands = TEA_BRAND_RECS[tea.id] || [];
+  const drawerBrandsHtml = brands.length
+    ? `
+    <div class="drawer-brands">
+      <p class="drawer-brands-title">公认擅长品牌与王牌参考（中立无广）</p>
+      <ul>
+        ${brands.map((b) => `<li><strong>${b.brand}（${b.flagship}）：</strong>${b.strength}</li>`).join('')}
+      </ul>
+    </div>`
+    : '';
 
   els.drawerBody.innerHTML = `
     <div>
@@ -337,11 +351,13 @@ function renderTeaDrawer() {
 
     <div class="drawer-kv">
       <p><strong>核心地标产区：</strong>${tea.origin}</p>
-      <p><strong>当家茶树品种：</strong>${tea.cultivar}</p>
+      <p><strong>当家原料/品种：</strong>${tea.cultivar}</p>
       <p><strong>标志制茶工艺：</strong>${tea.craft}</p>
       <p><strong>感官风味画像：</strong>${tea.flavor}</p>
       <p><strong>透明口粮参考：</strong>${tea.priceGuide}</p>
     </div>
+
+    ${drawerBrandsHtml}
 
     <div>
       <div class="drawer-brew-tabs" role="tablist" aria-label="切换冲泡方式">

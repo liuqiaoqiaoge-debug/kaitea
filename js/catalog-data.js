@@ -498,6 +498,26 @@ export const FAMOUS_TEAS = [
     },
     seconds: 12,
     scores: { fresh: 88, aroma: 98, mellow: 76, gentle: 64 }
+  },
+  {
+    id: 'xinhui-chenpi',
+    name: '新会陈皮（陈皮白茶 / 小青柑）',
+    category: '新会陈皮',
+    region: '华南茶区',
+    origin: '广东江门新会区银洲湖一线核心产区（梅江、天马、茶坑、东甲、西甲）',
+    standard: '国家地理标志保护产品（新会陈皮）',
+    cultivar: '茶枝柑（新会大红柑、圈枝柑与驳枝柑）',
+    craft: '三瓣开皮、天然日光生晒并遵循“陈久者良”干仓陈化三年以上成陈皮，常与老寿眉白茶或熟普拼配冲煮。',
+    flavor: '油胞饱满、清雅柑果香随年份渐转甜润药香与陈香；配白茶中和寒凉，配熟普顺气解腻。',
+    priceGuide: '日常泡茶优选 3 至 10 年规范干仓天马/茶坑二红或大红皮；警惕非新会外地柑工艺做旧黑皮。',
+    coldBrew: false,
+    brew: {
+      gongfu: { temp: '100℃', ratio: '3至5g陈皮（可加3g白茶或熟普） / 150ml', time: '沸水快速醒皮 5 至 10 秒倒掉，前三泡闷 30 至 60 秒出汤' },
+      mug: { temp: '100℃', ratio: '1小瓣陈皮 + 3g老寿眉 / 350ml', time: '保温杯或陶壶小火慢煮 10 至 15 分钟，柑甜药香尽出' },
+      cold: { temp: '热煮放凉', ratio: '4g陈皮 + 4g白牡丹 / 600ml', time: '先沸水煮出柑香滤渣放凉冰镇，夏日清润生津' }
+    },
+    seconds: 30,
+    scores: { fresh: 42, aroma: 96, mellow: 94, gentle: 99 }
   }
 ];
 

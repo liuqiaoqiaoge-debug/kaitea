@@ -793,6 +793,85 @@ select:focus-visible {
   color: var(--ink-muted);
 }
 
+.subpage-brand-hint {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.deep-articles-grid,
+.tea-guide-grid,
+.brand-rec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.deep-article-card,
+.brand-rec-card {
+  background-color: var(--bg-surface);
+  padding: 1.35rem 1.4rem;
+  border-radius: 4px;
+  border-top: 2px solid var(--bg-forest);
+  box-shadow: 0 6px 20px rgba(18, 40, 29, 0.04);
+}
+
+.deep-article-card h3,
+.brand-rec-card h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.deep-article-card p,
+.brand-strength {
+  margin-top: 0.6rem;
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+}
+
+.brand-note {
+  margin-bottom: 1.25rem;
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+  max-width: 65ch;
+}
+
+.brand-flagship {
+  margin-top: 0.45rem;
+  font-size: var(--text-sm);
+  color: var(--accent);
+}
+
+.brand-flagship strong {
+  color: var(--ink-primary);
+}
+
+.myth-pairs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.myth-pair-card {
+  background-color: var(--bg-subtle);
+  padding: 1.25rem 1.35rem;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.myth-claim {
+  font-size: var(--text-body);
+  color: var(--accent);
+}
+
+.myth-truth {
+  font-size: var(--text-body);
+  color: var(--ink-primary);
+}
+
 .tea-card:hover {
   transform: translateY(-2px);
   border-top-color: var(--accent);
@@ -817,6 +896,41 @@ select:focus-visible {
   margin-top: 0.6rem;
   font-size: var(--text-body);
   color: var(--ink-muted);
+}
+
+.tea-card-brands {
+  margin-top: 0.5rem;
+  font-size: var(--text-sm);
+  color: var(--bg-forest);
+  font-weight: 500;
+}
+
+.drawer-brands {
+  background-color: var(--bg-subtle);
+  padding: 1rem 1.15rem;
+  border-radius: 4px;
+}
+
+.drawer-brands-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--bg-forest);
+  margin-bottom: 0.5rem;
+}
+
+.drawer-brands ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.drawer-brands li {
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+}
+
+.drawer-brands strong {
+  color: var(--ink-primary);
 }
 
 .tea-card-foot {
@@ -1956,7 +2070,11 @@ select:focus-visible {
 
   .catalog-grid,
   .cultivar-grid,
-  .subpage-tea-links {
+  .subpage-tea-links,
+  .deep-articles-grid,
+  .tea-guide-grid,
+  .brand-rec-grid,
+  .myth-pairs-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2042,6 +2160,10 @@ select:focus-visible {
   .catalog-grid,
   .cultivar-grid,
   .subpage-tea-links,
+  .deep-articles-grid,
+  .tea-guide-grid,
+  .brand-rec-grid,
+  .myth-pairs-grid,
   .heritage-list,
   .wave-tabs,
   .budget-tabs {

@@ -9,6 +9,11 @@ import {
   BUDGET_PLANS
 } from '../js/data.js';
 import { FAMOUS_TEAS, UNESCO_44_ITEMS } from '../js/catalog-data.js';
+import {
+  CHAPTER_DEEP_CONTENT,
+  CATEGORY_TEA_GUIDES,
+  TEA_BRAND_RECS
+} from '../js/chapter-deep-content.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -45,7 +50,7 @@ function renderShell({ title, description, canonicalPath, bodyAttrs, activeNav, 
   <meta property="og:title" content="${escapeHtml(title)}" />
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:image" content="${BASE_URL}/assets/hero-tea-mountain.jpg" />
-  <link rel="stylesheet" href="/css/styles.css?v=5" />
+  <link rel="stylesheet" href="/css/styles.css?v=6" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body ${bodyAttrs}>
@@ -84,7 +89,7 @@ function renderShell({ title, description, canonicalPath, bodyAttrs, activeNav, 
     </div>
   </footer>
 
-  <script type="module" src="/js/subpage.js?v=4"></script>
+  <script type="module" src="/js/subpage.js?v=6"></script>
 </body>
 </html>
 `;
@@ -217,6 +222,7 @@ function buildChapterPages() {
   const urls = [];
   for (let i = 0; i < EIGHT_CHAPTERS.length; i++) {
     const ch = EIGHT_CHAPTERS[i];
+    const deep = CHAPTER_DEEP_CONTENT[ch.slug];
     const prev = i > 0 ? EIGHT_CHAPTERS[i - 1] : null;
     const next = i < EIGHT_CHAPTERS.length - 1 ? EIGHT_CHAPTERS[i + 1] : null;
     const imgPath = ch.image.replace(/^\.\//, '/');
@@ -225,7 +231,71 @@ function buildChapterPages() {
       (c) => `<a href="/${c.slug}/" class="${c.slug === ch.slug ? 'is-current' : ''}">${c.step}. ${escapeHtml(c.shortName)}</a>`
     ).join('');
 
-    const relatedTeas = FAMOUS_TEAS.slice(0, 6);
+    const relatedIds = deep ? deep.relatedTeaIds : FAMOUS_TEAS.slice(0, 6).map((t) => t.id);
+    const relatedTeas = relatedIds
+      .map((id) => FAMOUS_TEAS.find((t) => t.id === id))
+      .filter(Boolean);
+
+    const deepArticlesHtml = deep
+      ? `
+      <section class="chapter-section-block">
+        <h2>深度精读：把「${escapeHtml(ch.shortName)}」真正讲透</h2>
+        <div class="deep-articles-grid">
+          ${deep.articles
+            .map(
+              (a) => `
+            <article class="deep-article-card">
+              <h3>${escapeHtml(a.heading)}</h3>
+              <p>${escapeHtml(a.body)}</p>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      </section>`
+      : '';
+
+    const mythsHtml = deep
+      ? `
+      <section class="chapter-section-block">
+        <h2>常见误区与科学真相对照</h2>
+        <div class="myth-pairs-grid">
+          ${deep.myths
+            .map(
+              (m) => `
+            <article class="myth-pair-card">
+              <p class="myth-claim"><strong>常见误区：</strong>${escapeHtml(m.myth)}</p>
+              <p class="myth-truth"><strong>真实结论：</strong>${escapeHtml(m.truth)}</p>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      </section>`
+      : '';
+
+    const faqsHtml = deep
+      ? `
+      <section class="chapter-section-block">
+        <h2>本阶读者最常问的 3 个问题</h2>
+        <div class="accordion-list">
+          ${deep.faqs
+            .map(
+              (f, idx) => `
+            <details class="accordion-item" ${idx === 0 ? 'open' : ''}>
+              <summary>
+                <span>${escapeHtml(f.q)}</span>
+                <span class="accordion-plus" aria-hidden="true">+</span>
+              </summary>
+              <p>${escapeHtml(f.a)}</p>
+            </details>
+          `
+            )
+            .join('')}
+        </div>
+      </section>`
+      : '';
+
     const contentHtml = `
       <div class="chapter-subnav-bar">
         <div class="container chapter-subnav-inner">
@@ -237,7 +307,7 @@ function buildChapterPages() {
         <div class="chapter-hero-grid">
           <div>
             <h1 class="chapter-page-title">${escapeHtml(ch.title)}</h1>
-            <p class="result-category tabular">第 ${ch.step} 阶（共 8 阶）· ${escapeHtml(ch.shortName)}权威分页</p>
+            <p class="result-category tabular">第 ${ch.step} 阶（共 8 阶）· ${escapeHtml(ch.shortName)}权威子网</p>
             <p class="chapter-page-teaser">${escapeHtml(ch.teaser)}</p>
             <p class="chapter-bridge-note">${escapeHtml(ch.trafficBridge)}</p>
             <p class="chapter-metric-line tabular">${escapeHtml(ch.heroMetric)}</p>
@@ -251,6 +321,10 @@ function buildChapterPages() {
         </div>
 
         <div id="chapter-widget-root">${renderInitialChapterWidget(ch)}</div>
+
+        ${deepArticlesHtml}
+
+        ${mythsHtml}
 
         <section class="chapter-section-block">
           <h2>${escapeHtml(ch.factsTable.caption)}</h2>
@@ -275,14 +349,16 @@ function buildChapterPages() {
           </ul>
         </section>
 
+        ${faqsHtml}
+
         <section class="chapter-section-block">
-          <h2>延伸阅读：名茶独立档案</h2>
+          <h2>与「${escapeHtml(ch.shortName)}」相关的代表名茶与擅长品牌</h2>
           <ul class="subpage-tea-links">
             ${relatedTeas
-              .map(
-                (t) =>
-                  `<li><a href="/teas/${t.id}/"><strong>${escapeHtml(t.name)}</strong><span>${escapeHtml(t.category)} · ${escapeHtml(t.region)}</span></a></li>`
-              )
+              .map((t) => {
+                const brands = (TEA_BRAND_RECS[t.id] || []).slice(0, 2).map((b) => b.brand).join(' / ');
+                return `<li><a href="/teas/${t.id}/"><strong>${escapeHtml(t.name)}</strong><span>${escapeHtml(t.category)} · ${escapeHtml(t.region)}</span>${brands ? `<span class="subpage-brand-hint">口碑品牌：${escapeHtml(brands)}</span>` : ''}</a></li>`;
+              })
               .join('')}
           </ul>
         </section>
@@ -291,7 +367,7 @@ function buildChapterPages() {
           ${
             prev
               ? `<a href="/${prev.slug}/" class="pager-link"><span class="pager-dir">← 上一阶</span><span class="pager-title">第 ${prev.step} 阶 · ${escapeHtml(prev.shortName)}</span></a>`
-              : `<a href="/" class="pager-link"><span class="pager-dir">← 回到首页</span><span class="pager-title">30 秒日常选茶与 25 名茶图鉴</span></a>`
+              : `<a href="/" class="pager-link"><span class="pager-dir">← 回到首页</span><span class="pager-title">30 秒日常选茶与 26 名茶图鉴</span></a>`
           }
           ${
             next
@@ -302,15 +378,8 @@ function buildChapterPages() {
       </div>
     `;
 
-    const html = renderShell({
-      title: `${ch.shortName} · ${ch.title} · 凯茶`,
-      description: `${ch.teaser} ${ch.trafficBridge}`,
-      canonicalPath: `/${ch.slug}/`,
-      bodyAttrs: `data-chapter-slug="${ch.slug}"`,
-      activeNav: 'chapter',
-      contentHtml,
-      jsonLd: {
-        '@context': 'https://schema.org',
+    const graph = [
+      {
         '@type': 'Article',
         headline: ch.title,
         description: ch.teaser,
@@ -318,6 +387,26 @@ function buildChapterPages() {
         url: `${BASE_URL}/${ch.slug}/`,
         publisher: { '@type': 'Organization', name: '凯茶' }
       }
+    ];
+    if (deep && deep.faqs) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: deep.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a }
+        }))
+      });
+    }
+
+    const html = renderShell({
+      title: `${ch.shortName} · ${ch.title} · 凯茶`,
+      description: `${ch.teaser} ${ch.trafficBridge}`,
+      canonicalPath: `/${ch.slug}/`,
+      bodyAttrs: `data-chapter-slug="${ch.slug}"`,
+      activeNav: 'chapter',
+      contentHtml,
+      jsonLd: { '@context': 'https://schema.org', '@graph': graph }
     });
 
     const outDir = path.join(ROOT, ch.slug);
@@ -335,11 +424,57 @@ function buildTeaPages() {
     const prev = i > 0 ? FAMOUS_TEAS[i - 1] : null;
     const next = i < FAMOUS_TEAS.length - 1 ? FAMOUS_TEAS[i + 1] : null;
     const peers = FAMOUS_TEAS.filter((t) => t.id !== tea.id && (t.category === tea.category || t.region === tea.region)).slice(0, 6);
+    const brands = TEA_BRAND_RECS[tea.id] || [];
+    const guide = CATEGORY_TEA_GUIDES[tea.category] || CATEGORY_TEA_GUIDES['绿茶'];
+    const linkedChapter = EIGHT_CHAPTERS.find((c) => c.slug === guide.chapterSlug) || EIGHT_CHAPTERS[4];
+
+    const chenpiZonesHtml =
+      tea.id === 'xinhui-chenpi'
+        ? `
+        <section class="chapter-section-block">
+          <h2>新会陈皮五大一线核心产区风味对照（银洲湖三水融通生态）</h2>
+          <div class="table-scroll">
+            <table class="authority-table">
+              <thead>
+                <tr><th>核心村落产区</th><th>核心风土特点</th><th>油胞与香气风味指纹</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>梅江</strong></td><td>一线核心中的核心，盐碱冲积沃土</td><td>油胞最密集饱满，香气霸道层次足，带花蜜果木香或淡梅味，收藏首选</td></tr>
+                <tr><td><strong>天马</strong></td><td>毗邻小鸟天堂，生态与产量兼备</td><td>皮薄肉爽、清甜回甘、香气平衡度极佳，日常口粮市场接受度最高</td></tr>
+                <tr><td><strong>茶坑</strong></td><td>梁启超故里、非遗炮制传承地</td><td>清雅果香与沉稳药香并重，冲泡后茶汤含香持久</td></tr>
+                <tr><td><strong>东甲</strong></td><td>传统贡柑名村，以圈枝柑闻名</td><td>香气浓于天马，偏向纯正冰糖甜、回甘绵长</td></tr>
+                <tr><td><strong>西甲</strong></td><td>与东甲隔江相望，纯正果园稀缺</td><td>油胞饱满、香气强劲、长周期陈化潜力大</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>`
+        : '';
+
+    const brandsHtml = brands.length
+      ? `
+      <section class="chapter-section-block">
+        <h2>买「${escapeHtml(tea.name)}」，看准这些牌子的看家王牌</h2>
+        <p class="brand-note">没有哪家茶企能把所有茶类都做到第一。以下仅列出业内公认最擅长「${escapeHtml(tea.name)}」的代表老字号与口碑型号，中立参考、无商业广推。</p>
+        <div class="brand-rec-grid">
+          ${brands
+            .map(
+              (b) => `
+            <article class="brand-rec-card">
+              <h3>${escapeHtml(b.brand)}</h3>
+              <p class="brand-flagship"><strong>擅长王牌：</strong>${escapeHtml(b.flagship)}</p>
+              <p class="brand-strength">${escapeHtml(b.strength)}</p>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      </section>`
+      : '';
 
     const contentHtml = `
       <div class="chapter-subnav-bar">
         <div class="container chapter-subnav-inner">
-          <a href="/#catalog" class="back-home-link">← 返回 25 款名茶图鉴</a>
+          <a href="/#catalog" class="back-home-link">← 返回 26 款名茶图鉴</a>
           <nav class="chapter-strip" aria-label="快捷切换茶学维度">
             <a href="/geography/">1. 地理</a>
             <a href="/cultivation/">2. 种植</a>
@@ -363,13 +498,13 @@ function buildTeaPages() {
 
         <div class="tea-page-grid">
           <section class="surface-sheet">
-            <h2 class="subpage-h2">权威档案参数</h2>
+            <h2 class="subpage-h2">产地风土与工艺档案</h2>
             <div class="drawer-kv" style="margin-top:1rem;">
               <p><strong>核心地标产区：</strong>${escapeHtml(tea.origin)}</p>
               <p><strong>所属一级茶区：</strong>${escapeHtml(tea.region)}</p>
-              <p><strong>当家茶树品种：</strong>${escapeHtml(tea.cultivar)}</p>
-              <p><strong>标志制茶工艺：</strong>${escapeHtml(tea.craft)}</p>
-              <p><strong>冷泡适配度：</strong>${tea.coldBrew ? '极适合矿泉水冷泡（清甜零苦涩）' : '更推荐热泡激发香气与茶汤厚度'}</p>
+              <p><strong>当家原料/品种：</strong>${escapeHtml(tea.cultivar)}</p>
+              <p><strong>标志加工工艺：</strong>${escapeHtml(tea.craft)}</p>
+              <p><strong>冷泡适配度：</strong>${tea.coldBrew ? '极适合矿泉水冷泡（清甜零苦涩）' : '更推荐热泡或煮饮激发香气与厚度'}</p>
             </div>
             <div class="drawer-scores tabular" style="margin-top:1.25rem;">
               <div>
@@ -398,24 +533,46 @@ function buildTeaPages() {
               <div class="drawer-brew-panel tabular">
                 <p><strong>工夫盖碗泡：</strong>水温 ${escapeHtml(tea.brew.gongfu.temp)}，茶水比 ${escapeHtml(tea.brew.gongfu.ratio)}，${escapeHtml(tea.brew.gongfu.time)}。</p>
                 <p style="margin-top:0.5rem;"><strong>马克杯懒人泡：</strong>水温 ${escapeHtml(tea.brew.mug.temp)}，茶水比 ${escapeHtml(tea.brew.mug.ratio)}，${escapeHtml(tea.brew.mug.time)}。</p>
-                <p style="margin-top:0.5rem;"><strong>矿泉水冷泡：</strong>${escapeHtml(tea.brew.cold.temp)}，${escapeHtml(tea.brew.cold.ratio)}，${escapeHtml(tea.brew.cold.time)}。</p>
+                <p style="margin-top:0.5rem;"><strong>冷泡/冰饮法：</strong>${escapeHtml(tea.brew.cold.temp)}，${escapeHtml(tea.brew.cold.ratio)}，${escapeHtml(tea.brew.cold.time)}。</p>
               </div>
             </div>
             <div style="margin-top:1.35rem; padding-top:1rem; border-top:1px solid var(--hairline);">
-              <p style="font-size:var(--text-sm); color:var(--ink-muted);">想搞懂为什么自家自来水泡出来发涩？查看中茶所水质“三低原则”：</p>
-              <a href="/people/" class="inline-link" style="margin-top:0.5rem;">前往「泡茶水质与茶具科学」子页 →</a>
+              <p style="font-size:var(--text-sm); color:var(--ink-muted);">深入理解这款茶背后的风土与科学原理：</p>
+              <a href="/${linkedChapter.slug}/" class="inline-link" style="margin-top:0.5rem;">进入「第 ${linkedChapter.step} 阶 · ${escapeHtml(linkedChapter.shortName)}」深度子网 →</a>
             </div>
           </section>
         </div>
+
+        ${brandsHtml}
+
+        ${chenpiZonesHtml}
+
+        <section class="chapter-section-block">
+          <h2>家庭存茶保鲜、水质与搭餐指南</h2>
+          <div class="tea-guide-grid">
+            <article class="deep-article-card">
+              <h3>买回家怎么存不走味</h3>
+              <p>${escapeHtml(guide.storage)}</p>
+            </article>
+            <article class="deep-article-card">
+              <h3>水温与水质细节</h3>
+              <p>${escapeHtml(guide.waterTip)}</p>
+            </article>
+            <article class="deep-article-card">
+              <h3>饮用时机与搭餐建议</h3>
+              <p>${escapeHtml(guide.pairing)}</p>
+            </article>
+          </div>
+        </section>
 
         <section class="chapter-section-block">
           <h2>同茶类或同产区延伸对照</h2>
           <ul class="subpage-tea-links">
             ${peers
-              .map(
-                (p) =>
-                  `<li><a href="/teas/${p.id}/"><strong>${escapeHtml(p.name)}</strong><span>${escapeHtml(p.category)} · ${escapeHtml(p.region)}</span></a></li>`
-              )
+              .map((p) => {
+                const pBrands = (TEA_BRAND_RECS[p.id] || []).slice(0, 2).map((b) => b.brand).join(' / ');
+                return `<li><a href="/teas/${p.id}/"><strong>${escapeHtml(p.name)}</strong><span>${escapeHtml(p.category)} · ${escapeHtml(p.region)}</span>${pBrands ? `<span class="subpage-brand-hint">口碑品牌：${escapeHtml(pBrands)}</span>` : ''}</a></li>`;
+              })
               .join('')}
           </ul>
         </section>
@@ -424,7 +581,7 @@ function buildTeaPages() {
           ${
             prev
               ? `<a href="/teas/${prev.id}/" class="pager-link"><span class="pager-dir">← 上一款名茶</span><span class="pager-title">${escapeHtml(prev.name)}</span></a>`
-              : `<a href="/#catalog" class="pager-link"><span class="pager-dir">← 返回图鉴</span><span class="pager-title">查看全部 25 款中国代表名茶</span></a>`
+              : `<a href="/#catalog" class="pager-link"><span class="pager-dir">← 返回图鉴</span><span class="pager-title">查看全部 26 款中国代表名茶</span></a>`
           }
           ${
             next
@@ -436,8 +593,8 @@ function buildTeaPages() {
     `;
 
     const html = renderShell({
-      title: `${tea.name} · ${tea.category}权威档案与冲泡指南 · 凯茶`,
-      description: `${tea.name}（${tea.origin}，${tea.standard}）：${tea.flavor} ${tea.priceGuide}`,
+      title: `${tea.name} · 擅长品牌、产地工艺与冲泡指南 · 凯茶`,
+      description: `${tea.name}（${tea.origin}，${tea.standard}）：${tea.flavor} 含公认擅长品牌王牌型号推荐、存茶与科学冲泡。`,
       canonicalPath: `/teas/${tea.id}/`,
       bodyAttrs: `data-tea-id="${tea.id}"`,
       activeNav: 'catalog',
@@ -445,7 +602,7 @@ function buildTeaPages() {
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'Article',
-        headline: `${tea.name}：产地、品种、工艺与科学冲泡`,
+        headline: `${tea.name}：产地、擅长品牌王牌、工艺与科学冲泡`,
         description: tea.flavor,
         inLanguage: 'zh-CN',
         url: `${BASE_URL}/teas/${tea.id}/`,
