@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kaitea.pvf.cc/sitemap.xml
+Sitemap: https://main.d2pum8lsjje1y9.amplifyapp.com/sitemap.xml

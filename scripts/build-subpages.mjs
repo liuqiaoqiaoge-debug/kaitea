@@ -17,7 +17,7 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const BASE_URL = 'https://kaitea.pvf.cc';
+const BASE_URL = 'https://main.d2pum8lsjje1y9.amplifyapp.com';
 const TODAY = '2026-12-09';
 
 function escapeHtml(str) {

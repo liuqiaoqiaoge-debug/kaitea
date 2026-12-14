@@ -1,4 +1,4 @@
-name: Auto Deploy to AWS Amplify (kaitea.pvf.cc)
+name: Auto Deploy to AWS Amplify (main.d2pum8lsjje1y9.amplifyapp.com)
 # Push to main -> GitHub Actions -> AWS Amplify (ap-southeast-2), via OIDC (zero static secrets)
 
 on:
